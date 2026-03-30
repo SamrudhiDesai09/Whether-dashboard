@@ -1,53 +1,121 @@
-# Getting Started with Create React App
+# Weather Analytics Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A comprehensive React-based weather application with analytics, charts, and user authentication.
+
+## Features
+
+- 🌤️ Real-time weather data for multiple cities
+- 🔍 City search with autocomplete
+- 📊 Interactive charts and forecasts
+- 🌙 Dark mode support
+- 👤 Google authentication
+- 💾 API response caching
+- 📱 Responsive design
+
+## Setup Instructions
+
+### 1. OpenWeatherMap API
+
+1. Sign up at [OpenWeatherMap](https://openweathermap.org/api)
+2. Get your free API key
+3. Replace `YOUR_API_KEY` in `src/services/weatherApi.js` with your key
+
+### 2. Firebase Authentication (for Google Login)
+
+1. Go to [Firebase Console](https://console.firebase.google.com)
+2. Create a new project or select an existing one
+3. Enable Authentication:
+   - Go to Authentication → Sign-in method
+   - Enable "Google" as a sign-in provider
+4. Add a web app:
+   - Go to Project settings → General → Your apps
+   - Click "Add app" → Web app (</>)
+   - Register your app with a nickname
+5. Copy the Firebase config:
+   - In the Firebase config object shown, copy all the values
+   - Replace the values in `src/firebase.js` with your actual config
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Run the App
+
+```bash
+npm start
+```
+
+## Firebase Config Example
+
+Your `src/firebase.js` should look like this:
+
+```javascript
+const firebaseConfig = {
+  apiKey: "AIzaSyCXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+  authDomain: "your-project.firebaseapp.com",
+  projectId: "your-project-id",
+  storageBucket: "your-project.appspot.com",
+  messagingSenderId: "123456789012",
+  appId: "1:123456789012:web:abcdef123456"
+};
+```
+
+## Architecture Notes
+
+**Current Implementation**: Uses modals for different views (dashboard, details, settings, login) for a single-page experience.
+
+**Page Components**: The `pages/` folder contains component versions of each view, ready for implementation with React Router if you want traditional page navigation instead of modals.
+
+To implement routing:
+1. Install React Router: `npm install react-router-dom`
+2. Set up routes in `App.js`
+3. Replace modal calls with navigation
+
+## Features Overview
+
+- **Dashboard**: Shows weather cards for your favorite cities
+- **Search**: Search for cities to view details (autocomplete) or add directly to favorites
+- **Details**: Click any city card for 5-day forecast and charts
+- **Favorites**: Click heart icons on city cards to add/remove favorites
+- **Settings**: Toggle between Celsius/Fahrenheit and dark/light mode
+- **Authentication**: Sign in with Google to access personalized features
+
+## Project Structure
+
+```
+src/
+├── components/     # Reusable UI components
+│   ├── CityCard.js
+│   ├── SearchBar.js
+│   ├── DetailsModal.js
+│   ├── SettingsModal.js
+│   └── LoginModal.js
+├── pages/          # Page components (for future routing)
+│   ├── Dashboard.js
+│   ├── Details.js
+│   ├── Settings.js
+│   └── Login.js
+├── redux/          # State management
+│   ├── store.js
+│   ├── weatherSlice.js
+│   ├── favoritesSlice.js
+│   └── settingsSlice.js
+├── services/       # API services
+│   └── weatherApi.js
+├── firebase.js     # Firebase configuration
+└── App.js
+```
 
 ## Available Scripts
 
-In the project directory, you can run:
+- `npm start` - Runs the app in development mode
+- `npm test` - Launches the test runner
+- `npm run build` - Builds the app for production
+- `npm run eject` - Ejects from Create React App (irreversible)
 
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Enjoy your weather dashboard! 🌤️
 
 ### Analyzing the Bundle Size
 
