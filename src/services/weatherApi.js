@@ -1,58 +1,79 @@
 import axios from "axios";
+import { getCachedData, setCachedData } from "../utils/cache";
+import { API_KEY, BASE_URL, GEO_URL } from "../constants/apiConstants";
+import { calculateAverageTemp } from "../utils/weatherUtils";
 
-const API_KEY = process.env.REACT_APP_WEATHER_API_KEY;
-console.log("WEATHER KEY:", process.env.REACT_APP_WEATHER_API_KEY);
-const BASE_URL = "https://api.openweathermap.org/data/2.5";
-const GEO_URL = "https://api.openweathermap.org/geo/1.0";
-
-// Simple cache
-const cache = new Map();
-const CACHE_DURATION = 10 * 60 * 1000; // 10 minutes
-
-const getCachedData = (key) => {
-  const cached = cache.get(key);
-  if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
-    return cached.data;
-  }
-  return null;
-};
-
-const setCachedData = (key, data) => {
-  cache.set(key, { data, timestamp: Date.now() });
-};
+if (!API_KEY) {
+  throw new Error("Weather API key is not configured. Please set REACT_APP_WEATHER_API_KEY in your environment variables.");
+}
 
 export const getCurrentWeather = async (city, unit) => {
+  if (!city || !unit) {
+    throw new Error("City and unit are required for weather data.");
+  }
   const cacheKey = `weather_${city}_${unit}`;
   const cached = getCachedData(cacheKey);
   if (cached) return cached;
 
-  const res = await axios.get(
-    `${BASE_URL}/weather?q=${city}&appid=${API_KEY}&units=${unit}`
-  );
-  setCachedData(cacheKey, res.data);
-  return res.data;
+  try {
+    const res = await axios.get(
+      `${BASE_URL}/weather?q=${city}&appid=${API_KEY}&units=${unit}`
+    );
+    if (res.status !== 200) {
+      throw new Error(`Weather API error: ${res.status} ${res.statusText}`);
+    }
+    setCachedData(cacheKey, res.data);
+    return res.data;
+  } catch (error) {
+    console.error("Error fetching current weather:", error.message);
+    throw new Error("Failed to fetch current weather data. Please check your API key and network connection.");
+  }
 };
 
 export const getForecast = async (city, unit) => {
+  if (!city || !unit) {
+    throw new Error("City and unit are required for forecast data.");
+  }
   const cacheKey = `forecast_${city}_${unit}`;
   const cached = getCachedData(cacheKey);
   if (cached) return cached;
 
-  const res = await axios.get(
-    `${BASE_URL}/forecast?q=${city}&appid=${API_KEY}&units=${unit}`
-  );
-  setCachedData(cacheKey, res.data);
-  return res.data;
+  try {
+    const res = await axios.get(
+      `${BASE_URL}/forecast?q=${city}&appid=${API_KEY}&units=${unit}`
+    );
+    if (res.status !== 200) {
+      throw new Error(`Forecast API error: ${res.status} ${res.statusText}`);
+    }
+    const data = res.data;
+    data.averageTemp = calculateAverageTemp(data);
+    setCachedData(cacheKey, data);
+    return data;
+  } catch (error) {
+    console.error("Error fetching forecast:", error.message);
+    throw new Error("Failed to fetch forecast data. Please check your API key and network connection.");
+  }
 };
 
 export const searchCities = async (query) => {
+  if (!query) {
+    throw new Error("Query is required for city search.");
+  }
   const cacheKey = `search_${query}`;
   const cached = getCachedData(cacheKey);
   if (cached) return cached;
 
-  const res = await axios.get(
-    `${GEO_URL}/direct?q=${query}&limit=5&appid=${API_KEY}`
-  );
-  setCachedData(cacheKey, res.data);
-  return res.data;
+  try {
+    const res = await axios.get(
+      `${GEO_URL}/direct?q=${query}&limit=5&appid=${API_KEY}`
+    );
+    if (res.status !== 200) {
+      throw new Error(`City search API error: ${res.status} ${res.statusText}`);
+    }
+    setCachedData(cacheKey, res.data);
+    return res.data;
+  } catch (error) {
+    console.error("Error searching cities:", error.message);
+    throw new Error("Failed to search cities. Please check your API key and network connection.");
+  }
 };

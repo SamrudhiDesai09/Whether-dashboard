@@ -2,7 +2,7 @@ import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { addFavorite, removeFavorite } from '../redux/favoritesSlice';
 
-const CityCard = ({ city, weather, onDetailsClick }) => {
+const CityCard = ({ city, weather, onDetailsClick, className = 'accent-violet' }) => {
   const dispatch = useDispatch();
   const unit = useSelector(state => state.settings.unit);
   const favorites = useSelector(state => state.favorites.cities);
@@ -25,7 +25,7 @@ const CityCard = ({ city, weather, onDetailsClick }) => {
 
   if (!weather) {
     return (
-      <div className="city-card loading" onClick={handleCardClick}>
+      <div className={`city-card ${className}`} onClick={handleCardClick}>
         <div className="card-header">
           <h3>{city}</h3>
           <button
@@ -46,7 +46,7 @@ const CityCard = ({ city, weather, onDetailsClick }) => {
   const icon = weather.weather[0].icon;
 
   return (
-    <div className="city-card" onClick={handleCardClick}>
+    <div className={`city-card ${className}`} onClick={handleCardClick}>
       <div className="card-header">
         <h3>{city}</h3>
         <button
@@ -72,3 +72,5 @@ const CityCard = ({ city, weather, onDetailsClick }) => {
 };
 
 export default CityCard;
+
+

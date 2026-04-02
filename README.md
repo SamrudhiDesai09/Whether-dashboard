@@ -4,13 +4,13 @@ A comprehensive React-based weather application with analytics, charts, and user
 
 ## Features
 
-- 🌤️ Real-time weather data for multiple cities
-- 🔍 City search with autocomplete
-- 📊 Interactive charts and forecasts
-- 🌙 Dark mode support
-- 👤 Google authentication
-- 💾 API response caching
-- 📱 Responsive design
+ Real-time weather data for multiple cities
+ City search with autocomplete
+ Interactive charts and forecasts
+ Dark mode support
+ Google authentication
+ API response caching
+ Responsive design
 
 ## Setup Instructions
 

@@ -73,15 +73,17 @@ const DetailsModal = ({ city, onClose }) => {
         </div>
 
         <h3>Temperature Trend (Next 24 Hours)</h3>
-        <ResponsiveContainer width="100%" height={300}>
-          <LineChart data={tempData}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="time" />
-            <YAxis label={{ value: `Temperature (°${unit === 'metric' ? 'C' : 'F'})`, angle: -90, position: 'insideLeft' }} />
-            <Tooltip />
-            <Line type="monotone" dataKey="temp" stroke="#8884d8" strokeWidth={2} />
-          </LineChart>
-        </ResponsiveContainer>
+        <div className="chart-container">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={tempData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="time" />
+              <YAxis label={{ value: `Temperature (°${unit === 'metric' ? 'C' : 'F'})`, angle: -90, position: 'insideLeft' }} />
+              <Tooltip />
+              <Line type="monotone" dataKey="temp" stroke="#8884d8" strokeWidth={2} />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
 
         <h3>Detailed Stats</h3>
         <div className="stats">
